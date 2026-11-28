@@ -1,5 +1,7 @@
 #include "RE/B/BGSCreatedObjectManager.h"
 
+#include "RE/E/EnchantmentItem.h"
+
 namespace RE
 {
 	BGSCreatedObjectManager* BGSCreatedObjectManager::GetSingleton()
@@ -27,6 +29,36 @@ namespace RE
 		using func_t = decltype(&BGSCreatedObjectManager::AddPoison);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(35266, 36168) };
 		return func(this, a_out, a_effects);
+	}
+
+	namespace
+	{
+		EnchantmentItem* AddNewEnchantment(BGSCreatedObjectManager& a_manager, BSTArray<BGSCreatedObjectManager::CreatedMagicItemData>& a_enchantments, BSTArray<Effect>& a_effects, bool a_isWeapon)
+		{
+			using func_t = EnchantmentItem* (*)(BSTArray<Effect>&, bool);
+			static REL::Relocation<func_t> allocate{ REL::VariantID(35276, 36178, 0x5A7E20) };
+
+			const BSSpinLockGuard guard(a_manager.lock);
+
+			const auto enchantment = allocate(a_effects, a_isWeapon);
+			if (enchantment) {
+				BGSCreatedObjectManager::CreatedMagicItemData data{};
+				data.magicItem = enchantment;
+				data.refCount = 1;
+				a_enchantments.push_back(data);
+			}
+			return enchantment;
+		}
+	}
+
+	EnchantmentItem* BGSCreatedObjectManager::AddNewArmorEnchantment(BSTArray<Effect>& a_effects)
+	{
+		return AddNewEnchantment(*this, armorEnchantments, a_effects, false);
+	}
+
+	EnchantmentItem* BGSCreatedObjectManager::AddNewWeaponEnchantment(BSTArray<Effect>& a_effects)
+	{
+		return AddNewEnchantment(*this, weaponEnchantments, a_effects, true);
 	}
 
 	void BGSCreatedObjectManager::DestroyEnchantment(EnchantmentItem* a_enchantment, bool a_isWeapon)
@@ -58,5 +90,18 @@ namespace RE
 		using func_t = decltype(&BGSCreatedObjectManager::IncrementRef);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(35268, 36170) };
 		func(this, a_alchItem);
+	}
+
+	bool BGSCreatedObjectManager::IncrementEnchantmentRef(EnchantmentItem* a_enchantment, bool a_isWeapon)
+	{
+		const BSSpinLockGuard guard(lock);
+
+		for (auto& data : a_isWeapon ? weaponEnchantments : armorEnchantments) {
+			if (data.magicItem == a_enchantment) {
+				data.refCount = data.refCount + 1;
+				return true;
+			}
+		}
+		return false;
 	}
 }

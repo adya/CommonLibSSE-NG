@@ -20,6 +20,8 @@ namespace RE
 	public:
 		void DecrementRef(AlchemyItem* a_alchItem);
 		void IncrementRef(AlchemyItem* a_alchItem);
+		/// Returns false if the enchantment is not created by the manager. DestroyEnchantment releases the reference.
+		bool IncrementEnchantmentRef(EnchantmentItem* a_enchantment, bool a_isWeapon);
 
 		template <class T>
 		struct BSTCreatedObjectSmartPointerPolicy
@@ -58,6 +60,9 @@ namespace RE
 
 		EnchantmentItem* AddArmorEnchantment(BSTArray<Effect>& a_effects);
 		EnchantmentItem* AddWeaponEnchantment(BSTArray<Effect>& a_effects);
+		/// Unlike AddArmorEnchantment and AddWeaponEnchantment, these never reuse an enchantment with matching effects.
+		EnchantmentItem* AddNewArmorEnchantment(BSTArray<Effect>& a_effects);
+		EnchantmentItem* AddNewWeaponEnchantment(BSTArray<Effect>& a_effects);
 		AlchemyItem*     AddPoison(BSTSmartPointer<AlchemyItem>& a_out, BSTArray<Effect>& a_effects);
 		void             AddPotion(BSTSmartPointer<AlchemyItem, BSTCreatedObjectSmartPointerPolicy>& a_created, BSTArray<Effect>& a_effects);
 		void             DestroyEnchantment(EnchantmentItem* a_enchantment, bool a_isWeapon);
