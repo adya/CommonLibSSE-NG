@@ -47,6 +47,7 @@ namespace RE
 		[[nodiscard]] float    Length() const;
 		[[nodiscard]] float    SqrLength() const;
 		[[nodiscard]] NiPoint3 UnitCross(const NiPoint3& a_pt) const;
+		[[nodiscard]] NiPoint3 Lerp(const NiPoint3& a_pt, float t) const;
 		float                  Unitize();
 
 		static const NiPoint3& Zero();

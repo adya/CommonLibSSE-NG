@@ -210,6 +210,14 @@ namespace RE
 		return cross;
 	}
 
+	NiPoint3 NiPoint3::Lerp(const NiPoint3& a_pt, float t) const
+	{
+		return NiPoint3(
+			std::lerp(x, a_pt.x, t),
+			std::lerp(y, a_pt.y, t),
+			std::lerp(z, a_pt.z, t));
+	}
+
 	float NiPoint3::Unitize()
 	{
 		auto length = Length();
