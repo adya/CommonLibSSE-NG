@@ -97,8 +97,8 @@ namespace RE
 	std::uint16_t                          unk1BE;                      /* 1BE */                                          \
 	std::uint32_t                          selectedTree;                /* 1C0 */                                          \
 	std::uint32_t                          unk1C4;                      /* 1C4 */                                          \
-	StatsNode*                             unk1C8;                      /* 1C8 */                                          \
-	std::uint32_t                          unk1D0;                      /* 1D0 */                                          \
+	StatsNode*                             selectedStarNode;            /* 1C8 */                                          \
+	ActorValue                             unk1D0;                      /* 1D0 */                                          \
 	NiPoint3                               unk1D4;                      /* 1D4 */                                          \
 	std::uint64_t                          unk1E0;                      /* 1E0 */                                          \
 	std::uint32_t                          unk1E8;                      /* 1E8 */                                          \
